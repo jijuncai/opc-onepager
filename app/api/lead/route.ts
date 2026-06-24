@@ -1,29 +1,9 @@
 import { NextResponse } from "next/server";
-import { getSupabaseAdmin } from "@/lib/supabase";
 
-// ⬇️ LIVE-BUILD 步骤 4(后端):接收留资 → 写入 Supabase 的 leads 表。
-export async function POST(req: Request) {
-  const body = (await req.json().catch(() => ({}))) as {
-    name?: unknown;
-    email?: unknown;
-  };
-
-  const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
-  const name = typeof body.name === "string" ? body.name.trim() : "";
-
-  // 简单校验:必须是个像样的邮箱
-  if (!email || !email.includes("@") || email.length > 200) {
-    return NextResponse.json({ error: "请填写有效邮箱" }, { status: 400 });
-  }
-
-  const { error } = await getSupabaseAdmin()
-    .from("leads")
-    .insert({ name: name.slice(0, 120) || null, email });
-
-  if (error) {
-    console.error("lead insert failed", error);
-    return NextResponse.json({ error: "提交失败,请稍后再试" }, { status: 500 });
-  }
-
-  return NextResponse.json({ ok: true });
+// ⬇️ LIVE-BUILD 步骤 4:后端 API —— 接收留资 → 校验 → 写入 Supabase。
+// 课上用 Claude Code 把它建出来;完成版见 final 分支 / 实操手册步骤 4。
+export async function POST() {
+  // TODO 步骤 4:解析 body(name + email)→ 校验邮箱 →
+  //   getSupabaseAdmin().from("leads").insert({ name, email }) → 返回 { ok: true }
+  return NextResponse.json({ error: "TODO:步骤 4 后端还没实现" }, { status: 501 });
 }
